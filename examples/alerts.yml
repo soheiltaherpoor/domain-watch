@@ -1,0 +1,35 @@
+groups:
+  - name: domainwatch
+    rules:
+      - alert: CertificateExpiresSoon
+        expr: domainwatch_tls_seconds_remaining < 14 * 86400
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: "TLS certificate for {{ $labels.domain }} expires in under 14 days"
+
+      - alert: DomainCheckFailing
+        # Two hours absorbs a flaky resolver; see "Known limits" in the README.
+        expr: domainwatch_check_status == 2
+        for: 2h
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.check }} check failing for {{ $labels.domain }}"
+
+      - alert: DomainCheckWarning
+        expr: domainwatch_check_status == 1
+        for: 3d
+        labels:
+          severity: info
+        annotations:
+          summary: "{{ $labels.check }} has had a warning for {{ $labels.domain }} for 3 days"
+
+      - alert: DomainwatchStale
+        # Assumes the default 1h interval.
+        expr: time() - domainwatch_last_run_timestamp_seconds > 3 * 3600
+        labels:
+          severity: warning
+        annotations:
+          summary: "domainwatch has not completed a run for 3 hours"

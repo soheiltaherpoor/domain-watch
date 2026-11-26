@@ -1,0 +1,4 @@
+# One domain per line, optionally followed by comma-separated DKIM selectors.
+# Use your own domains; these are placeholders.
+example.com   selector1,selector2
+example.org

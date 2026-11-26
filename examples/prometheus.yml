@@ -1,0 +1,8 @@
+scrape_configs:
+  - job_name: domainwatch
+    scrape_interval: 5m
+    static_configs:
+      - targets: ["domainwatch:9199"]
+
+rule_files:
+  - alerts.yml
