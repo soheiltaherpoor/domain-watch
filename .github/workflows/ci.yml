@@ -32,4 +32,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t domainwatch .
       - name: Report image size
-        run: docker image ls domainwatch --format 'image size: {{.Size}}'
+        run: |
+          docker image ls domainwatch --format 'size: {{.Size}}'
